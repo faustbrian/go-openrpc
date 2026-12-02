@@ -158,7 +158,7 @@ func rewriteSchemaReferences(value any, preserveExternal bool) error {
 			}
 			const prefix = "#/components/schemas"
 			if reference == prefix || strings.HasPrefix(reference, prefix+"/") {
-				typed["$ref"] = "#/definitions" + strings.TrimPrefix(reference, prefix)
+				typed["$ref"] = "#/definitions" + strings.TrimPrefix(reference, prefix) //nolint:nilaway // typed held a $ref entry just above, so it is a non-nil map.
 			} else if !preserveExternal && reference != "" && !strings.HasPrefix(reference, "#") {
 				delete(typed, "$ref")
 			}

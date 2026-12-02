@@ -65,6 +65,9 @@ func TestMethodRegistryIsConcurrentAndReturnsSortedSnapshots(t *testing.T) {
 	}
 	group.Wait()
 	methods := registry.Methods()
+	if len(methods) != 4 {
+		t.Fatalf("Methods() = %d methods, want 4", len(methods))
+	}
 	for index, want := range []string{"alpha", "bravo", "echo", "zulu"} {
 		if methods[index].Name() != want {
 			t.Fatalf("Methods()[%d] = %q", index, methods[index].Name())

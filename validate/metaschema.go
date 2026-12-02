@@ -152,7 +152,7 @@ func rewriteMetaDialect(value any) {
 	case map[string]any:
 		if dialect, ok := typed["$schema"].(string); ok {
 			if strings.TrimSuffix(dialect, "/") == "https://meta.json-schema.tools" {
-				typed["$schema"] = "http://json-schema.org/draft-07/schema#"
+				typed["$schema"] = "http://json-schema.org/draft-07/schema#" //nolint:nilaway // typed held a $schema entry just above, so it is a non-nil map.
 			}
 		}
 		if reference, ok := typed["$ref"].(string); ok {

@@ -127,6 +127,8 @@ func mergeNamed[T any](target map[string]T, name string, value T, policy Conflic
 			return ErrMergeConflict
 		case KeepFirst:
 			return nil
+		case KeepLast:
+			// Other values need no handling here.
 		}
 	}
 	target[name] = value

@@ -81,6 +81,9 @@ func TestMemoryStoreOwnsDocumentsAndEnforcesBounds(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if len(documents["https://example.com/schema.json"]) == 0 {
+		t.Fatal("schema fixture is empty")
+	}
 	documents["https://example.com/schema.json"][0] = '['
 	loaded, err := store.Load(context.Background(), "https://example.com/schema.json", 1024)
 	if err != nil {

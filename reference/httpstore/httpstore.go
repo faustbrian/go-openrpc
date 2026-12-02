@@ -145,7 +145,7 @@ func (store *Store) Load(ctx context.Context, documentURI string, maxBytes int) 
 	}
 	// An authorized absolute HTTP(S) URL is always a valid client request URL.
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, target.String(), nil)
-	request.Header.Set("Accept", "application/json")
+	request.Header.Set("Accept", "application/json") //nolint:nilaway // Load checked ctx non-nil above and target is an authorized absolute HTTP(S) URL, so NewRequestWithContext cannot fail.
 	request.Header.Set("Accept-Encoding", "identity")
 	response, err := store.client.Do(request)
 	if err != nil {

@@ -67,7 +67,7 @@ func TestDiscoveryHandlerValidatesParamsAndSanitizesFailures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := handler(context.Background(), nil); !errors.Is(err, adapter.ErrDiscovery) || err.Error() != adapter.ErrDiscovery.Error() {
+	if _, err := handler(context.Background(), nil); err == nil || !errors.Is(err, adapter.ErrDiscovery) || err.Error() != adapter.ErrDiscovery.Error() {
 		t.Fatalf("failure = %v", err)
 	}
 }
@@ -130,7 +130,7 @@ func TestRegisterDiscoveryUsesTypedSystemMethodContract(t *testing.T) {
 	}
 
 	failing := &systemRegistry{err: errors.New("registry detail")}
-	if err := adapter.RegisterDiscovery(failing, service); !errors.Is(err, adapter.ErrRegistration) ||
+	if err := adapter.RegisterDiscovery(failing, service); err == nil || !errors.Is(err, adapter.ErrRegistration) ||
 		err.Error() != adapter.ErrRegistration.Error() {
 		t.Fatalf("registration error = %v", err)
 	}

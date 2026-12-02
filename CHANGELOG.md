@@ -5,6 +5,12 @@ Changelog principles, and releases use semantic versioning.
 
 ## Unreleased
 
+### Changed
+
+- List every conflict policy and `reflect.Kind` explicitly in the compose,
+  discovery-cache and reference-store switches for the Golib lint floor.
+  Behavior is unchanged.
+
 ## 2.0.3 - 2026-10-22
 
 ### Changed

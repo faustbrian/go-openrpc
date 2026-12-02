@@ -79,6 +79,9 @@ func TestCanonicalRetainsArrayOrderAndNumberSpelling(t *testing.T) {
 		}
 		outputs = append(outputs, output)
 	}
+	if len(outputs) < 4 {
+		t.Fatalf("outputs = %d, want at least 4", len(outputs))
+	}
 	if bytes.Equal(outputs[0], outputs[1]) || bytes.Equal(outputs[2], outputs[3]) {
 		t.Fatal("canonical profile normalized intentionally distinct lexical representations")
 	}

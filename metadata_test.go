@@ -106,7 +106,7 @@ func TestServerOwnsVariablesAndEnumValues(t *testing.T) {
 	}
 	values[0] = "changed"
 	valuesAgain, _ := variable.Enum()
-	if valuesAgain[0] != "production" {
+	if len(valuesAgain) == 0 || valuesAgain[0] != "production" {
 		t.Fatal("Enum exposed mutable internal storage")
 	}
 }
