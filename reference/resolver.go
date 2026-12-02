@@ -306,7 +306,7 @@ func referenceAlias(value jsonvalue.Value) (string, bool, error) {
 	if err := json.Unmarshal(value.Bytes(), &object); err != nil {
 		// A non-object value cannot be a Reference Object. Callers validate the
 		// target's expected object shape independently.
-		return "", false, nil //nolint:nilerr
+		return "", false, nil //nolint:nilerr // a non-object value is simply not a Reference Object, not a failure
 	}
 	raw, exists := object["$ref"]
 	if !exists {

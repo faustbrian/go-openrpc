@@ -57,7 +57,7 @@ func TestECMARegexpAdapterPreservesPatternIdentity(t *testing.T) {
 	}
 	defer control.end()
 	compiled, err := ecmaRegexpEngine(control)(`^\cc$`)
-	if err != nil {
+	if err != nil || compiled == nil {
 		t.Fatal(err)
 	}
 	if compiled.String() != `^\cc$` || !compiled.MatchString("\x03") {

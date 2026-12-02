@@ -145,12 +145,15 @@ func TestMetaSchemaBytesAreOwned(t *testing.T) {
 		t.Fatal("embedded meta-schema is empty")
 	}
 	first[0] = '['
-	if openrpc.MetaSchema()[0] != '{' {
+	if fresh := openrpc.MetaSchema(); len(fresh) == 0 || fresh[0] != '{' {
 		t.Fatal("MetaSchema exposed mutable embedded storage")
 	}
 	companion := openrpc.JSONSchemaToolsMetaSchema()
+	if len(companion) == 0 {
+		t.Fatal("embedded JSON Schema Tools meta-schema is empty")
+	}
 	companion[0] = '['
-	if openrpc.JSONSchemaToolsMetaSchema()[0] != '{' {
+	if fresh := openrpc.JSONSchemaToolsMetaSchema(); len(fresh) == 0 || fresh[0] != '{' {
 		t.Fatal("JSONSchemaToolsMetaSchema exposed mutable embedded storage")
 	}
 }

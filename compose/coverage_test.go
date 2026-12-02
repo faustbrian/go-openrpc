@@ -204,7 +204,7 @@ func TestRenameCoversEveryRejectedMappingAndExactLimit(t *testing.T) {
 		t.Fatal(err)
 	}
 	options.MaxOutputBytes = len(encoded)
-	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "Value"}}, options); err != nil {
+	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "Value"}}, options); err != nil { //nolint:exhaustive // a rename request lists only the component kinds it renames.
 		t.Fatalf("self rename at exact limits error = %v", err)
 	}
 	zeroOutput := DefaultRenameOptions()
@@ -214,12 +214,12 @@ func TestRenameCoversEveryRejectedMappingAndExactLimit(t *testing.T) {
 	}
 	limited := DefaultRenameOptions()
 	limited.MaxRenames = 1
-	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "Other", "Missing": "Third"}}, limited); !errors.Is(err, ErrRenameLimit) {
+	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "Other", "Missing": "Third"}}, limited); !errors.Is(err, ErrRenameLimit) { //nolint:exhaustive // a rename request lists only the component kinds it renames.
 		t.Fatalf("rename count error = %v", err)
 	}
 	limited = DefaultRenameOptions()
 	limited.MaxOutputBytes = len(encoded)
-	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "MuchLongerValue"}}, limited); !errors.Is(err, ErrRenameLimit) {
+	if _, err := RenameComponents(context.Background(), document, map[ComponentKind]map[string]string{SchemaComponents: {"Value": "MuchLongerValue"}}, limited); !errors.Is(err, ErrRenameLimit) { //nolint:exhaustive // a rename request lists only the component kinds it renames.
 		t.Fatalf("rename output error = %v", err)
 	}
 	invalid := DefaultRenameOptions()

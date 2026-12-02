@@ -201,7 +201,7 @@ func (walk *transformWalk) value(value any, documentURI string, depth int, path 
 			if err != nil {
 				return nil, err
 			}
-			typed[key] = child
+			typed[key] = child //nolint:nilaway // keys were collected by ranging over typed, so typed is non-nil whenever this loop runs.
 		}
 		return typed, nil
 	case []any:

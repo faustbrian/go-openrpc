@@ -656,5 +656,5 @@ func declaresDraft7(data []byte) bool {
 
 func absoluteURI(input string) bool {
 	parsed, err := url.Parse(input)
-	return err == nil && parsed.IsAbs() && parsed.Fragment == ""
+	return err == nil && parsed.IsAbs() && parsed.Fragment == "" //nolint:nilaway // parsed is read only after err == nil, and url.Parse returns a URL whenever its error is nil.
 }

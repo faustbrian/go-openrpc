@@ -297,7 +297,10 @@ func (validator *validator) validateMetadata(document openrpc.Document) {
 
 func validEmail(input string) bool {
 	address, err := mail.ParseAddress(input)
-	return err == nil && address.Address == input
+	if err != nil {
+		return false
+	}
+	return address.Address == input
 }
 
 func validAbsoluteURI(input string) bool {

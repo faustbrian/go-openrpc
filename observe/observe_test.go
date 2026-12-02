@@ -237,5 +237,5 @@ func TestOperationsReportInvalidFailureAndCanceledOutcomes(t *testing.T) {
 	if report := observe.Diff(invalidContext, document, document, diff.DefaultOptions(), observer); report.Err() == nil {
 		t.Fatal("nil-context diff succeeded")
 	}
-	observe.Parse(context.Background(), invalid, parse.DefaultOptions(), nil) //nolint:errcheck
+	_, _ = observe.Parse(context.Background(), invalid, parse.DefaultOptions(), nil)
 }

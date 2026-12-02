@@ -32,7 +32,7 @@ func TestRenameComponentsRewritesEveryMatchingReference(t *testing.T) {
 	}
 	renamed, err := compose.RenameComponents(
 		context.Background(), parsed.Document(),
-		map[compose.ComponentKind]map[string]string{
+		map[compose.ComponentKind]map[string]string{ //nolint:exhaustive // a rename request lists only the component kinds it renames.
 			compose.SchemaComponents:            {"Value": "Payload"},
 			compose.ContentDescriptorComponents: {"Input": "Request"},
 		},
@@ -78,7 +78,7 @@ func TestRenameComponentsRejectsCollisionsAndInvalidOptions(t *testing.T) {
 	}
 	_, err = compose.RenameComponents(
 		context.Background(), parsed.Document(),
-		map[compose.ComponentKind]map[string]string{
+		map[compose.ComponentKind]map[string]string{ //nolint:exhaustive // a rename request lists only the component kinds it renames.
 			compose.SchemaComponents: {"First": "Second"},
 		},
 		compose.DefaultRenameOptions(),

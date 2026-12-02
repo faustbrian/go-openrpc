@@ -47,7 +47,7 @@ func FuzzCompositionIsDeterministicAndPanicFree(f *testing.F) {
 			assertSameComposition(t, first, firstErr, second, secondErr)
 		}
 
-		renames := map[compose.ComponentKind]map[string]string{
+		renames := map[compose.ComponentKind]map[string]string{ //nolint:exhaustive // a rename request lists only the component kinds it renames.
 			compose.SchemaComponents: {"Old": newName},
 		}
 		first, firstErr = compose.RenameComponents(context.Background(), document, renames, compose.DefaultRenameOptions())

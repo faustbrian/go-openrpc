@@ -164,7 +164,7 @@ func TestStoreRejectsInvalidLoadInputsAndRequestFailures(t *testing.T) {
 	if _, err := store.Load(context.Background(), "https://localhost:1/document", 1); !errors.Is(err, httpstore.ErrAddressDenied) {
 		t.Fatalf("denied address error = %v", err)
 	}
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
 	}
