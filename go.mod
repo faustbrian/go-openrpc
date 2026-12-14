@@ -8,4 +8,4 @@ require (
 	go.uber.org/goleak v1.3.0
 )
 
-require golang.org/x/text v0.44.0 // indirect
+require golang.org/x/text v0.45.0 // indirect
