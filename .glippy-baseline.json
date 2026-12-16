@@ -51,6 +51,55 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-stored-context",
+      "path": "jsonschema/validate.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "1f7559627d97d802c2394f4ca7b8ca496a8585deab2ba32c641b34caf2dd0d14",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "03c0e733c7585bb859e43e9877a4c7f88d897007ef79f32924bf088896a52d32",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "0b72c32a27033ab540021dca78105ec125958a40aaf2612741a9960384055fec",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4db6e79bbad6a6afd590903e2262e7eb9bdf447325577cdaa4eed0dc838b3569",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "60bee4bddc5773acadb9680bc7f3fe11466d0622fe5dec2da18650b78e92d0e1",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "c0bfe83a93aa967407fd71ac7d41647a8c188fe3e0403776496d95e7df73a124",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "jsonschema/validate.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "fab4dee5927a9261b036e80aede92620f0b327e59331f6317830ae61a2d4e360",
+      "count": 1
+    },
+    {
       "rule_id": "redundant-bool-comparison",
       "path": "jsonschema/validate_test.go",
       "message_key": "omit-comparison",
@@ -76,6 +125,20 @@
       "path": "reference/httpstore/httpstore.go",
       "message_key": "nil-field-access",
       "source_fingerprint": "f744001c207ca874780ed28fce583318ed9baf083f5d6692e09c34105405ce75",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "reference/transform.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "23d843b407de599817d470ade4d0358f75461ec3d1d40fe9b84bf6616fc1c2d4",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "validate/validate.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "4b117109b9a4e1427789f14d77d6ab5f47680510e8e0ba70ddc3a90ea2cdff08",
       "count": 1
     }
   ]
