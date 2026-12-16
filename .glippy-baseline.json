@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compose/coverage_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "8fb8db55b374075b031fa78fd187dbedbc33197345a55625812f71def652ee4f",
+      "count": 3
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compose/fuzz_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "54a7474d5f1f355aa45da929ead39a58490e55a672b3a7b51ec8ab96d1dc7611",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "compose/fuzz_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "2e3ace5df36c93c1c306a8febd375c8738051e4e3c49bb37b0ac98edcd549798",
+      "count": 4
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compose/rename_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "9e39b79cda55c705f0187b5079e399fb15dd138cbe210d053b43b9f0f16b21dc",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "compose/rename_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "b575e2231f068acd0ff5f5c9c1b4da0f22662e17aa74cff648628549d850660e",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "internal/specification/coverage_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "0388cab3ee7efc9b1c5dc4f757f78789be69282e5f40c9c6cc01fff30fc94777",
+      "count": 1
+    },
+    {
+      "rule_id": "unchecked-scanner-error",
+      "path": "internal/specification/matrix.go",
+      "message_key": "scanner-error-not-checked",
+      "source_fingerprint": "9eb4cf35e9d294afb02aace7d6ab32aaf6132b454cb330e6fe57a3c979ea779c",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "jsonschema/validate_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "4afaefc87edf8d55312882518b6f8898b87d9f02a22e8fc6e4b76e06f65e2482",
+      "count": 1
+    },
+    {
+      "rule_id": "exit-after-defer",
+      "path": "jsonvalue/value_test.go",
+      "message_key": "exit-after-defer",
+      "source_fingerprint": "192472390d8998a071169a840519f75214584e6335f79de2183d1e04afb50514",
+      "count": 1
+    },
+    {
+      "rule_id": "ineffective-assignment",
+      "path": "reference/advanced_coverage_test.go",
+      "message_key": "ineffective-assignment",
+      "source_fingerprint": "6606ef026c1f502481a2416c15a2f15028b2c15fb5f7be74594d5ec6e3332a48",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "reference/httpstore/httpstore.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "f744001c207ca874780ed28fce583318ed9baf083f5d6692e09c34105405ce75",
+      "count": 1
+    }
+  ]
+}
