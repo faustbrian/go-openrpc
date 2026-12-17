@@ -7,6 +7,13 @@ Changelog principles, and releases use semantic versioning.
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, plus the existing conformance and JSON-RPC
+  interoperability checks. The repository no longer depends on
+  go-library-tools; `.golib.yaml`, `modules.json`, `packages.json`, the
+  Makefiles, the cspell setup, the API export baselines and the
+  `.verification` evidence are removed.
 - List every conflict policy and `reflect.Kind` explicitly in the compose,
   discovery-cache and reference-store switches for the Golib lint floor.
   Behavior is unchanged.

@@ -6,11 +6,9 @@
   the public module minimum remains Go 1.27.0 in `go.mod`.
 - Dependencies and tools use reviewed versions; workflow actions use immutable
   commit SHAs.
-- `make check` and `make ci` run bounded local verification; `make ci` adds
-  offline specification validation. `make check-full` retains the explicit full
-  race, fuzz, coverage, mutation, conformance, interoperability, API, docs,
-  security and benchmark campaigns. Scheduled shared CI remains bounded;
-  hosted release rehearsal requires `release_dry_run: true`.
+- `scripts/check.sh` runs the same vet, race-enabled test, lint, vulnerability
+  and gosec checks as CI; CI also runs the API comparison, conformance,
+  interoperability and fuzz smoke checks.
 - Production code may not use `unsafe`, cgo, or `go:linkname`.
 - Core packages perform no implicit I/O and install no global mutable state.
 - Conventional commits include a rationale body; release notes come from the
