@@ -8,8 +8,7 @@ Run allocation benchmarks with:
 GOWORK=off go test -run '^$' -bench . -benchmem -benchtime=100ms -count=1 -timeout=20m ./...
 ```
 
-`make check-full` retains this configured full benchmark campaign; ordinary
-Make and scheduled shared CI do not replay it.
+CI does not run the benchmarks.
 
 The suite measures complete-document parse, semantic validation, canonical
 serialization, reference resolve, bundle collection, semantic diff, discovery,

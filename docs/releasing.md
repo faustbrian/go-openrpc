@@ -3,10 +3,9 @@
 [Documentation index](README.md)
 
 1. Confirm the worktree is clean on `main` and the release commit is reviewed.
-2. Run `make check-full` with the declared Go 1.27.2 producer; the public
-   module minimum remains Go 1.27.0. Ordinary and scheduled shared CI use the
-   bounded route, not this full qualification. Select the hosted rehearsal
-   explicitly with `release_dry_run: true`.
+2. Run `scripts/check.sh` with the declared Go 1.27.2 producer and confirm CI
+   is green on the release commit; the public module minimum remains Go
+   1.27.0.
 3. Review `CHANGELOG.md`, supported versions, conformance matrices, dependency
    licenses, vulnerability output, API compatibility, and benchmark evidence.
 4. Confirm every workflow uses immutable action commits and least-privilege

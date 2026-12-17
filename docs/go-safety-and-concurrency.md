@@ -24,9 +24,8 @@ schema loader, registry, cache, or telemetry exporter. Callers own lifecycle,
 shutdown, transport, and exporter behavior.
 
 Run `GOWORK=off go test -race ./...` for full concurrency qualification, or
-select the affected packages after a focused concurrency change. `make check-full`
-retains the complete race campaign; ordinary Make selects the named registry
-race. Existing TestMain checks in builder, discovery, observe, reference and
+select the affected packages after a focused concurrency change. CI runs every
+test with the race detector. Existing TestMain checks in builder, discovery, observe, reference and
 the HTTP reference store enforce goroutine cleanup during their ordinary tests,
 including cancellation cases; there is no separate root `make leak` target.
 Ownership claims also require mutation tests that modify caller inputs and
